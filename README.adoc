@@ -1,5 +1,22 @@
 = ddd image:https://travis-ci.org/daggerok/ddd.svg?branch=master["Build Status", link="https://travis-ci.org/daggerok/ddd"]
 
+== Build and run
+
+Requires JDK 8 (tested with Temurin and Zulu 8); the Maven wrapper is included, no local Maven needed.
+
+[source,bash]
+----
+export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)   # macOS; on Linux point it to any JDK 8
+./mvnw -B package                                   # build and test all modules
+java -jar app-level-1/target/*.jar
+java -jar fold-left-java-app/target/*.jar
+java -jar fold-left-vavr-app/target/*.jar
+----
+
+`kafka-app` needs a Kafka broker on localhost:9092 only when run, the build does not.
+CI: GitHub Actions, link:.github/workflows/ci.yml[ci.yml], builds with JDK 8.
+
+
 - see link:https://www.youtube.com/watch?v=r7AGQsM7ncA[YouTube: State or Events? Which Shall I Keep? - Jakub Pilimon, Kenny Bastani]
 - also read: link:https://pysaumont.github.io/2016/07/06/Folding-the-Universe-part-I-I-I-Java-8-List-and-Stream.html[Folding the Universe]
 - and this: link:https://www.quora.com/Why-doesnt-Java-8-have-functions-like-foldLeft-and-scanleft[Why doesn't Java 8 have functions like foldLeft and scanleft?]
